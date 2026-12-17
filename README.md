@@ -38,7 +38,7 @@ cmake --build build --config Release
 ## Web app (Qt for WebAssembly)
 
 The same Qt desktop client, compiled to WebAssembly and published on GitHub Pages:
-**https://nanamitm.github.io/daily-hex-puzzle/**
+**https://nanaka5437.github.io/daily-hex-puzzle/**
 
 Same features as the desktop app; settings are stored in the browser's
 `localStorage`. The first load downloads about 6 MB (gzipped) and the page
