@@ -66,6 +66,12 @@ if(EMSCRIPTEN)
         QT_WASM_PTHREAD_POOL_SIZE  2      # main thread + SolverWorker
     )
 
+    # No image files are loaded, so leave out the image format, icon engine and
+    # TLS plugins. Optimise the link for size.
+    qt_import_plugins(DailyHexPuzzle
+        EXCLUDE_BY_TYPE imageformats iconengines vectorimageformats tls)
+    target_link_options(DailyHexPuzzle PRIVATE -Oz)
+
     foreach(wasm_file index.html coi-serviceworker.js)
         configure_file(${CMAKE_CURRENT_SOURCE_DIR}/wasm/${wasm_file}
                        ${CMAKE_CURRENT_BINARY_DIR}/${wasm_file} COPYONLY)
